@@ -9,7 +9,6 @@ De-Blur is a lightweight Chrome extension initially designed to remove all `back
   - Disables CSS transitions, keyframe animations, text-shadows, and box-shadows.
   - **YouTube Optimization**: 
     - Forces H.264 video codec decoding (often hardware accelerated on older iGPUs, whereas VP9/AV1 are not).
-    - Caps video playback resolution to 720p maximum to prevent software-decoding slowdowns.
     - Completely disables YouTube's heavy "Ambient Mode" background glow and cinematic effects.
 
 ## Installation (GitHub / Local)

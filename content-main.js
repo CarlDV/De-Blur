@@ -105,50 +105,8 @@
         if (ct && (ct.includes('vp9') || ct.includes('vp09') || ct.includes('av01') || ct.includes('av1'))) {
           return Promise.resolve({ supported: false, smooth: false, powerEfficient: false });
         }
-        const h = configuration.video.height || 0;
-        if (h > 720) {
-          return originalDecodingInfo.call(this, configuration).then(result => ({
-            ...result,
-            smooth: false,
-            powerEfficient: false
-          }));
-        }
       }
       return originalDecodingInfo.call(this, configuration);
     };
   }
-
-  const capYouTubeQuality = () => {
-    if (!isPerfEnabled()) return;
-    if (!location.hostname.includes('youtube.com')) return;
-
-    const vid = document.querySelector('video');
-    if (!vid) return;
-
-    const player = document.getElementById('movie_player');
-    if (!player || !player.setPlaybackQualityRange) return;
-
-    const current = player.getPlaybackQuality ? player.getPlaybackQuality() : '';
-    const dominated = ['hd2160', 'hd1440', 'hd1080', 'hd1080p60', 'hd1440p60', 'hd2160p60'];
-    if (dominated.includes(current)) {
-      try {
-        player.setPlaybackQualityRange('small', 'hd720');
-      } catch (e) {}
-    }
-  };
-
-  if (location.hostname.includes('youtube.com')) {
-    let attempts = 0;
-    const poller = setInterval(() => {
-      attempts++;
-      capYouTubeQuality();
-      if (attempts > 30) clearInterval(poller);
-    }, 1000);
-
-    const navObserver = new MutationObserver(() => {
-      setTimeout(capYouTubeQuality, 2000);
-    });
-    navObserver.observe(document.documentElement, { childList: true, subtree: true });
-  }
 })();
-
