@@ -1,0 +1,37 @@
+html[data-noblur-active="true"] *,
+html[data-noblur-active="true"] [id],
+html[data-noblur-active="true"] [class],
+html[data-noblur-active="true"] [style] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html[data-perf-active="true"] {
+  scroll-behavior: auto !important;
+}
+
+html[data-perf-active="true"] *,
+html[data-perf-active="true"] *::before,
+html[data-perf-active="true"] *::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+html[data-perf-active="true"] #cinematics,
+html[data-perf-active="true"] #cinematics canvas,
+html[data-perf-active="true"] .ytd-cinematic-container-renderer,
+html[data-perf-active="true"] #ambient-container {
+  display: none !important;
+}
+
+html[data-perf-active="true"] ytd-watch-flexy[ambient-mode] #player-full-bleed-container::after {
+  display: none !important;
+}
+
+html[data-perf-active="true"] .ytp-gradient-top,
+html[data-perf-active="true"] .ytp-gradient-bottom {
+  opacity: 0 !important;
+}
+

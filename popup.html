@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>De-Blur</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">De-Blur</h1>
+      <p class="app-subtitle">Core Optimization Dashboard</p>
+    </header>
+
+    <main class="app-main">
+      <div class="status-card">
+        <div class="status-info">
+          <span class="status-indicator" id="statusIndicator"></span>
+          <div>
+            <span class="status-text">De-Blur Mode</span>
+            <p class="card-desc">Blocks backdrop blur filters</p>
+          </div>
+        </div>
+        
+        <label class="toggle-control">
+          <input type="checkbox" id="activeToggle" checked>
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+
+      <div class="status-card">
+        <div class="status-info">
+          <span class="status-indicator" id="perfIndicator"></span>
+          <div>
+            <span class="status-text">Performance Mode</span>
+            <p class="card-desc">Cuts animations, shadows & autoplay</p>
+          </div>
+        </div>
+        
+        <label class="toggle-control">
+          <input type="checkbox" id="perfToggle">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+    </main>
+
+    <footer class="app-footer">
+      <span class="footer-version">v1.1.0</span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
