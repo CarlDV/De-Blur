@@ -1,86 +1,35 @@
-# Chrome Web Store Listing — De-Blur
+# De-Blur Chrome Extension
 
-Last Updated: 2026-06-02
+De-Blur is a lightweight Chrome extension initially designed to remove all `backdrop-filter` (blur) effects globally. It has since evolved to include a powerful **Performance Mode** specifically built to make browsing smooth on low-end hardware (e.g., older iGPUs on Linux).
 
-## Store Listing
+## Features
 
-**Extension Name**
-De-Blur
+- **No Blur Mode**: Instantly removes all `backdrop-filter` and `-webkit-backdrop-filter` CSS properties across the light DOM and all shadow DOMs. 
+- **Performance Mode**: Strips heavy rendering elements to save CPU/GPU cycles:
+  - Disables CSS transitions, keyframe animations, text-shadows, and box-shadows.
+  - **YouTube Optimization**: 
+    - Forces H.264 video codec decoding (often hardware accelerated on older iGPUs, whereas VP9/AV1 are not).
+    - Caps video playback resolution to 720p maximum to prevent software-decoding slowdowns.
+    - Completely disables YouTube's heavy "Ambient Mode" background glow and cinematic effects.
 
-**Short Description**
-Disables backdrop blur and optimizes performance on low-end devices.
+## Installation (GitHub / Local)
 
-**Detailed Description**
-De-Blur is a lightweight Chrome extension that removes all backdrop-blur CSS filters globally across all websites, tabs, and shadow DOMs. It runs instantly on document start to prevent flashes of blur, keeping your browser rendering clean and consistent. 
+This extension is not published to the Chrome Web Store. To install it locally:
 
-Additionally, De-Blur features a Performance Mode specifically designed for low-end devices. Turn this mode on to strip power-hungry CSS transitions, animations, shadows, and video autoplays globally to reduce GPU/CPU load and restore a smooth browsing experience. Turn features on or off at any time using the simple dashboard toggle.
+1. Clone or download this repository to your local machine.
+2. Open Chrome and navigate to `chrome://extensions/`.
+3. Enable **Developer mode** in the top right corner.
+4. Click **Load unpacked** in the top left corner.
+5. Select the `chromeextensions` folder containing this project.
 
-**Category**
-Developer Tools
+## Usage
 
-**Single Purpose**
-Disables backdrop blur and optimizes performance on web pages.
+Click the extension icon in your toolbar to open the dashboard. You can independently toggle:
+- **De-Blur** (disables backdrop blurs)
+- **Performance Mode** (disables animations, shadows, and applies YouTube optimizations)
 
-**Primary Language**
-English
+Changes take effect immediately on new pages, and may require a quick refresh for currently open tabs.
 
-## Graphics & Assets
+## Privacy
 
-| Asset | Dimensions | Status | Filename |
-|-------|-----------|--------|----------|
-| Store Icon | 128×128 PNG | ⬜ Not created | |
-| Screenshot 1 | 1280×800 or 640×400 | ⬜ Not created | |
-
-### Screenshot Notes
-Screenshot showing a website (like Apple or CSS glassmorphism demo) with the extension toggled on, demonstrating that the blur is disabled.
-
-## Permissions Justification
-
-| Permission | Type | Justification |
-|------------|------|---------------|
-| storage | permissions | Used to persist the active/inactive state of the extension. |
-
-## Privacy & Data Use
-
-### Data Collection
-
-**Does the extension collect user data?** No
-
-### Data Use Certification
-- [x] Data is NOT sold to third parties
-- [x] Data is NOT used for purposes unrelated to the extension's core functionality
-- [x] Data is NOT used for creditworthiness or lending purposes
-
-## Privacy Policy
-
-**Privacy Policy URL**
-Not applicable (no data collected)
-
-## Distribution
-
-**Visibility**: Public
-**Regions**: All regions
-**Pricing**: Free
-
-## Developer Info
-
-**Publisher Name**
-David
-
-**Contact Email**
-david@example.com
-
-**Support URL / Email**
-david@example.com
-
-## Version History
-
-| Version | Date | Changes | Status |
-|---------|------|---------|--------|
-| 1.1.0 | 2026-06-02 | Add Performance Mode for low-end devices | Draft |
-| 1.0.0 | 2026-06-02 | Initial release | Draft |
-
-## Review Notes
-
-### Known Issues / Limitations
-None
+De-Blur operates entirely locally. It does not collect, store, or transmit any user data or browsing history.
