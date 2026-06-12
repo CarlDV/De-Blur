@@ -1,6 +1,7 @@
 (function() {
   const isEnabled = () => document.documentElement && document.documentElement.getAttribute('data-noblur-active') === 'true';
   const isPerfEnabled = () => document.documentElement && document.documentElement.getAttribute('data-perf-active') === 'true';
+  const isAggressive = () => document.documentElement && document.documentElement.getAttribute('data-boost-active') === 'true';
 
   const originalAttachShadow = Element.prototype.attachShadow;
   Element.prototype.attachShadow = function(options) {
@@ -15,10 +16,17 @@
         :host-context(html[data-perf-active="true"]) *,
         :host-context(html[data-perf-active="true"]) *::before,
         :host-context(html[data-perf-active="true"]) *::after {
-          animation: none !important;
-          transition: none !important;
+          animation-duration: 0.001s !important;
+          animation-delay: 0s !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001s !important;
+          transition-delay: 0s !important;
           box-shadow: none !important;
           text-shadow: none !important;
+        }
+        :host-context(html[data-boost-active="true"]) * {
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+          border-radius: 0px !important;
         }
       `;
       shadowRoot.appendChild(style);
@@ -109,4 +117,12 @@
       return originalDecodingInfo.call(this, configuration);
     };
   }
+
+  const originalGetContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function(type, attributes) {
+    if (isAggressive() && type && (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl')) {
+      return null;
+    }
+    return originalGetContext.call(this, type, attributes);
+  };
 })();

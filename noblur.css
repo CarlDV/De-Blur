@@ -13,8 +13,11 @@ html[data-perf-active="true"] {
 html[data-perf-active="true"] *,
 html[data-perf-active="true"] *::before,
 html[data-perf-active="true"] *::after {
-  animation: none !important;
-  transition: none !important;
+  animation-duration: 0.001s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001s !important;
+  transition-delay: 0s !important;
   box-shadow: none !important;
   text-shadow: none !important;
 }
@@ -33,5 +36,17 @@ html[data-perf-active="true"] ytd-watch-flexy[ambient-mode] #player-full-bleed-c
 html[data-perf-active="true"] .ytp-gradient-top,
 html[data-perf-active="true"] .ytp-gradient-bottom {
   opacity: 0 !important;
+}
+
+html[data-boost-active="true"] *,
+html[data-boost-active="true"] *::before,
+html[data-boost-active="true"] *::after {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif !important;
+  border-radius: 0px !important;
+}
+
+html[data-boost-active="true"] svg filter,
+html[data-boost-active="true"] filter {
+  display: none !important;
 }
 

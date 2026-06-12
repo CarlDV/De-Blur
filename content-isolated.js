@@ -1,57 +1,79 @@
 (async () => {
-  const getStates = async () => {
+  const fetchState = async () => {
     try {
-      const res = await chrome.storage.local.get(['active', 'perf']);
+      const values = await chrome.storage.local.get(['active', 'perf', 'boost']);
       return {
-        active: res.active !== false,
-        perf: res.perf === true
+        deblur: values.active !== false,
+        speedup: values.perf === true,
+        extreme: values.boost === true
       };
     } catch (e) {
-      return { active: true, perf: false };
+      return { deblur: true, speedup: false, extreme: false };
     }
   };
 
-  const updateAttributes = (states) => {
-    if (states.active) {
-      document.documentElement.setAttribute('data-noblur-active', 'true');
+  const applyState = (configuration) => {
+    const root = document.documentElement;
+    if (configuration.deblur) {
+      root.setAttribute('data-noblur-active', 'true');
     } else {
-      document.documentElement.removeAttribute('data-noblur-active');
+      root.removeAttribute('data-noblur-active');
     }
-    if (states.perf) {
-      document.documentElement.setAttribute('data-perf-active', 'true');
+    if (configuration.speedup) {
+      root.setAttribute('data-perf-active', 'true');
     } else {
-      document.documentElement.removeAttribute('data-perf-active');
+      root.removeAttribute('data-perf-active');
+    }
+    if (configuration.extreme) {
+      root.setAttribute('data-boost-active', 'true');
+    } else {
+      root.removeAttribute('data-boost-active');
     }
   };
 
   try {
-    const states = await getStates();
-    updateAttributes(states);
+    const config = await fetchState();
+    applyState(config);
 
-    const observer = new MutationObserver(async () => {
-      const currentStates = await getStates();
-      const hasBlur = document.documentElement.hasAttribute('data-noblur-active');
-      const hasPerf = document.documentElement.hasAttribute('data-perf-active');
+    const targetNodes = new MutationObserver(async () => {
+      const fresh = await fetchState();
+      const root = document.documentElement;
+      const deblurSet = root.hasAttribute('data-noblur-active');
+      const speedupSet = root.hasAttribute('data-perf-active');
+      const extremeSet = root.hasAttribute('data-boost-active');
       
-      if (currentStates.active !== hasBlur || currentStates.perf !== hasPerf) {
-        updateAttributes(currentStates);
+      if (fresh.deblur !== deblurSet || fresh.speedup !== speedupSet || fresh.extreme !== extremeSet) {
+        applyState(fresh);
       }
     });
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ['data-noblur-active', 'data-perf-active'] });
+    targetNodes.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-noblur-active', 'data-perf-active', 'data-boost-active']
+    });
 
-    chrome.storage.onChanged.addListener((changes) => {
-      const updated = {};
-      if (changes.active) {
-        updated.active = changes.active.newValue !== false;
+    chrome.storage.onChanged.addListener((mutations) => {
+      const nextConfig = {};
+      const root = document.documentElement;
+      
+      if (mutations.active) {
+        nextConfig.deblur = mutations.active.newValue !== false;
       } else {
-        updated.active = document.documentElement.hasAttribute('data-noblur-active');
+        nextConfig.deblur = root.hasAttribute('data-noblur-active');
       }
-      if (changes.perf) {
-        updated.perf = changes.perf.newValue === true;
+      
+      if (mutations.perf) {
+        nextConfig.speedup = mutations.perf.newValue === true;
       } else {
-        updated.perf = document.documentElement.hasAttribute('data-perf-active');
+        nextConfig.speedup = root.hasAttribute('data-perf-active');
       }
-      updateAttributes(updated);
+      
+      if (mutations.boost) {
+        nextConfig.extreme = mutations.boost.newValue === true;
+      } else {
+        nextConfig.extreme = root.hasAttribute('data-boost-active');
+      }
+      
+      applyState(nextConfig);
     });
   } catch (e) {}
 })();

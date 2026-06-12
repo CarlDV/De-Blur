@@ -5,6 +5,9 @@
   const perfToggle = document.getElementById('perfToggle');
   const perfIndicator = document.getElementById('perfIndicator');
 
+  const boostToggle = document.getElementById('boostToggle');
+  const boostIndicator = document.getElementById('boostIndicator');
+
   const updateActiveUI = (active) => {
     activeToggle.checked = active;
     if (active) {
@@ -23,13 +26,24 @@
     }
   };
 
+  const updateBoostUI = (boost) => {
+    boostToggle.checked = boost;
+    if (boost) {
+      boostIndicator.className = 'status-indicator active';
+    } else {
+      boostIndicator.className = 'status-indicator inactive';
+    }
+  };
+
   try {
-    const res = await chrome.storage.local.get(['active', 'perf']);
+    const res = await chrome.storage.local.get(['active', 'perf', 'boost']);
     updateActiveUI(res.active !== false);
     updatePerfUI(res.perf === true);
+    updateBoostUI(res.boost === true);
   } catch (e) {
     updateActiveUI(true);
     updatePerfUI(false);
+    updateBoostUI(false);
   }
 
   activeToggle.addEventListener('change', async () => {
@@ -45,6 +59,14 @@
     try {
       await chrome.storage.local.set({ perf });
       updatePerfUI(perf);
+    } catch (e) {}
+  });
+
+  boostToggle.addEventListener('change', async () => {
+    const boost = boostToggle.checked;
+    try {
+      await chrome.storage.local.set({ boost });
+      updateBoostUI(boost);
     } catch (e) {}
   });
 })();
